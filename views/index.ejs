@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="/create-post"   method="post"   enctype="multipart/form-data" >
+
+        <input type="file"  name="image">
+
+        <input type="text" placeholder="Enter the caption for image" name="caption">
+
+        <button>Submit</button>
+
+        
+    </form>
+
+    <h1>all the post</h1>
+
+
+
+<% if (typeof result !== 'undefined') { %>
+
+    <% result.forEach(post => { %>
+
+        <img src="<%= post.image %>" width="300">
+        <p><%= post.caption %></p>
+
+    <% }) %>
+
+<% } %>
+</body>
+</html>
